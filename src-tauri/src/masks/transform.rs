@@ -108,9 +108,17 @@ pub fn transform_full_mask(
         }
     });
 
-    let taps = (tf.scale.recip() - 1.0e-3).ceil().max(1.0) as u32;
+    let mut taps = (tf.scale.recip() - 1.0e-3).ceil().max(1.0) as u32;
     if taps == 1 {
-        return final_mask;
+        // Off-grid transforms (fine rotation or fractional crop offset) still land between
+        // source pixels at full size, so run a 2x2 average to keep graded edges.
+        let off_grid = tf.rotation % 90.0 != 0.0
+            || tf.crop_offset.0.fract() != 0.0
+            || tf.crop_offset.1.fract() != 0.0;
+        if !off_grid {
+            return final_mask;
+        }
+        taps = 2;
     }
 
     let origin = to_source(0.0, 0.0);
