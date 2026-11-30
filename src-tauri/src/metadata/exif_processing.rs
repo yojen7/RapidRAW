@@ -9,7 +9,7 @@ use crate::metadata::exif_cache::{get_exif_from_rrcache, save_exif_to_rrcache};
 use crate::metadata::sidecar::{
     get_primary_sidecar_path, load_primary_metadata, update_primary_metadata,
 };
-use chrono::{DateTime, Local, LocalResult, NaiveDateTime, TimeZone, Utc};
+use chrono::{DateTime, FixedOffset, Local, LocalResult, NaiveDateTime, TimeZone, Utc};
 use exif::{Exif, In, Value};
 use rawler::decoders::RawMetadata;
 use rawler::lens::LensDescription;
@@ -68,12 +68,57 @@ fn creation_datetime_to_utc(dt: NaiveDateTime) -> DateTime<Utc> {
     }
 }
 
-fn parse_creation_field(field: &exif::Field) -> Option<DateTime<Utc>> {
-    parse_creation_datetime(&field.display_value().to_string()).map(creation_datetime_to_utc)
+fn parse_capture_offset(value: &str) -> Option<FixedOffset> {
+    let value = clean_creation_datetime_str(value);
+    if value == "Z" {
+        return FixedOffset::east_opt(0);
+    }
+    let bytes = value.as_bytes();
+    if bytes.len() != 6
+        || !matches!(bytes[0], b'+' | b'-')
+        || bytes[3] != b':'
+        || ![bytes[1], bytes[2], bytes[4], bytes[5]]
+            .iter()
+            .all(u8::is_ascii_digit)
+    {
+        return None;
+    }
+    let hours = value[1..3].parse::<i32>().ok()?;
+    let minutes = value[4..6].parse::<i32>().ok()?;
+    if hours > 23 || minutes > 59 {
+        return None;
+    }
+    let seconds = (hours * 60 + minutes) * 60 * if bytes[0] == b'-' { -1 } else { 1 };
+    FixedOffset::east_opt(seconds)
 }
 
-fn parse_raw_creation_date(date_str: Option<&str>) -> Option<DateTime<Utc>> {
-    parse_creation_datetime(date_str?).map(creation_datetime_to_utc)
+fn creation_datetime_with_offset(dt: NaiveDateTime, offset: Option<FixedOffset>) -> DateTime<Utc> {
+    offset
+        .and_then(|zone| zone.from_local_datetime(&dt).single())
+        .map(|date| date.with_timezone(&Utc))
+        .unwrap_or_else(|| creation_datetime_to_utc(dt))
+}
+
+fn parse_creation_field(
+    field: &exif::Field,
+    exif: &Exif,
+    offset_tag: exif::Tag,
+) -> Option<DateTime<Utc>> {
+    let offset = [offset_tag, exif::Tag::OffsetTime].iter().find_map(|tag| {
+        exif.get_field(*tag, In::PRIMARY)
+            .and_then(|field| clean_ascii_value(&field.value))
+            .and_then(|value| parse_capture_offset(&value))
+    });
+    parse_creation_datetime(&field.display_value().to_string())
+        .map(|date| creation_datetime_with_offset(date, offset))
+}
+
+fn parse_raw_creation_date(
+    date_str: Option<&str>,
+    offsets: [Option<&str>; 2],
+) -> Option<DateTime<Utc>> {
+    let offset = offsets.into_iter().flatten().find_map(parse_capture_offset);
+    parse_creation_datetime(date_str?).map(|date| creation_datetime_with_offset(date, offset))
 }
 
 fn clean_ascii_value(value: &exif::Value) -> Option<String> {
@@ -750,13 +795,30 @@ pub fn try_get_exif_creation_date(path: &Path) -> Option<DateTime<Utc>> {
         && let Some(dt_str) = map.get("DateTimeOriginal").or(map.get("CreateDate"))
         && let Some(dt) = parse_creation_datetime(dt_str)
     {
-        return Some(creation_datetime_to_utc(dt));
+        let specific_offset = if map.contains_key("DateTimeOriginal") {
+            "OffsetTimeOriginal"
+        } else {
+            "OffsetTimeDigitized"
+        };
+        let offset = [specific_offset, "OffsetTime"]
+            .iter()
+            .filter_map(|key| map.get(*key))
+            .find_map(|value| parse_capture_offset(value));
+        return Some(creation_datetime_with_offset(dt, offset));
     }
 
     if let Some(exif_obj) = read_exif_from_path(path) {
         for tag in [exif::Tag::DateTimeOriginal, exif::Tag::DateTime] {
             if let Some(field) = exif_obj.get_field(tag, exif::In::PRIMARY)
-                && let Some(dt) = parse_creation_field(field)
+                && let Some(dt) = parse_creation_field(
+                    field,
+                    &exif_obj,
+                    if tag == exif::Tag::DateTimeOriginal {
+                        exif::Tag::OffsetTimeOriginal
+                    } else {
+                        exif::Tag::OffsetTime
+                    },
+                )
             {
                 return Some(dt);
             }
@@ -766,10 +828,22 @@ pub fn try_get_exif_creation_date(path: &Path) -> Option<DateTime<Utc>> {
     if is_raw_file(path)
         && let Some(metadata) = read_raw_metadata_from_path(&path.to_string_lossy())
     {
-        if let Some(dt) = parse_raw_creation_date(metadata.exif.date_time_original.as_deref()) {
+        if let Some(dt) = parse_raw_creation_date(
+            metadata.exif.date_time_original.as_deref(),
+            [
+                metadata.exif.offset_time_original.as_deref(),
+                metadata.exif.offset_time.as_deref(),
+            ],
+        ) {
             return Some(dt);
         }
-        if let Some(dt) = parse_raw_creation_date(metadata.exif.create_date.as_deref()) {
+        if let Some(dt) = parse_raw_creation_date(
+            metadata.exif.create_date.as_deref(),
+            [
+                metadata.exif.offset_time_digitized.as_deref(),
+                metadata.exif.offset_time.as_deref(),
+            ],
+        ) {
             return Some(dt);
         }
     }
@@ -782,7 +856,15 @@ pub fn get_creation_date_from_bytes(path_hint: &str, file_bytes: &[u8]) -> DateT
     if let Some(exif_obj) = read_exif(file_bytes) {
         for tag in [exif::Tag::DateTimeOriginal, exif::Tag::DateTime] {
             if let Some(field) = exif_obj.get_field(tag, exif::In::PRIMARY)
-                && let Some(dt) = parse_creation_field(field)
+                && let Some(dt) = parse_creation_field(
+                    field,
+                    &exif_obj,
+                    if tag == exif::Tag::DateTimeOriginal {
+                        exif::Tag::OffsetTimeOriginal
+                    } else {
+                        exif::Tag::OffsetTime
+                    },
+                )
             {
                 return dt;
             }
@@ -792,10 +874,22 @@ pub fn get_creation_date_from_bytes(path_hint: &str, file_bytes: &[u8]) -> DateT
     if is_raw_file(path_hint)
         && let Some(metadata) = read_raw_metadata(file_bytes)
     {
-        if let Some(dt) = parse_raw_creation_date(metadata.exif.date_time_original.as_deref()) {
+        if let Some(dt) = parse_raw_creation_date(
+            metadata.exif.date_time_original.as_deref(),
+            [
+                metadata.exif.offset_time_original.as_deref(),
+                metadata.exif.offset_time.as_deref(),
+            ],
+        ) {
             return dt;
         }
-        if let Some(dt) = parse_raw_creation_date(metadata.exif.create_date.as_deref()) {
+        if let Some(dt) = parse_raw_creation_date(
+            metadata.exif.create_date.as_deref(),
+            [
+                metadata.exif.offset_time_digitized.as_deref(),
+                metadata.exif.offset_time.as_deref(),
+            ],
+        ) {
             return dt;
         }
     }
