@@ -2,7 +2,9 @@ use crate::adjustments::lut_processing::get_or_load_lut;
 use crate::app::settings::load_settings;
 use crate::app::state::AppState;
 use crate::decode::as_shot::as_shot;
-use crate::export::encode::{save_image_with_metadata, set_timestamps_from_exif};
+use crate::export::encode::{
+    insert_png_phys_chunk, save_image_with_metadata, set_timestamps_from_exif,
+};
 use crate::export::geometry::{apply_export_geometry_and_watermark, place_photo_on_canvas};
 use crate::export::settings::{ExportSettings, render_output_precision};
 use crate::export::tasks::ensure_export_not_cancelled;
@@ -182,7 +184,10 @@ pub fn export_masks_for_image(
                 set_timestamps_from_exif(Path::new(source_path_str), &mask_image_path);
             }
 
-            let alpha_bytes = encode_grayscale_to_png(&alpha_resized)?;
+            let mut alpha_bytes = encode_grayscale_to_png(&alpha_resized)?;
+            if let Some(dpi) = export_settings.dpi {
+                insert_png_phys_chunk(&mut alpha_bytes, dpi);
+            }
             ensure_export_not_cancelled(cancellation_token)?;
             #[cfg(target_os = "android")]
             {
