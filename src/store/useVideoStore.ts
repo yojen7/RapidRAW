@@ -1710,7 +1710,9 @@ useEditorStore.subscribe((state, prev) => {
     if (path && isVideoPath(path)) {
       if (session?.kind !== 'clip' || session.path !== path) {
         endClipSession();
-        void startClipSession(path);
+        void startClipSession(path).then((started) => {
+          if (started) void focusPlayhead();
+        });
       }
     } else {
       endClipSession();
