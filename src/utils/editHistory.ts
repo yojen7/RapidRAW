@@ -96,14 +96,22 @@ const CROP_RATIOS = [
 const formatKey = (key: string) =>
   KEY_NAMES[key] ?? key.replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
 
-const formatValue = (value: unknown) => {
-  if (typeof value === 'number') return `${value > 0 ? '+' : ''}${Number(value.toFixed(2))}`;
+const formatNumber = (value: number) => {
+  const rounded = Number(value.toFixed(4));
+  return `${rounded > 0 ? '+' : ''}${rounded}`;
+};
+
+const formatValue = (before: unknown, value: unknown) => {
+  if (typeof value === 'number') {
+    const previous = typeof before === 'number' ? formatNumber(before) : '—';
+    return `${previous} → ${formatNumber(value)}`;
+  }
   if (typeof value === 'boolean') return value ? 'On' : 'Off';
   return null;
 };
 
-const withValue = (name: string, value: unknown) => {
-  const formatted = formatValue(value);
+const withValue = (name: string, before: unknown, value: unknown) => {
+  const formatted = formatValue(before, value);
   return formatted === null ? name : `${name} ${formatted}`;
 };
 
@@ -129,7 +137,20 @@ const nestedChanges = (prefix: string, before: object | undefined, after: object
   const next = after as Record<string, unknown>;
   return Object.keys(next)
     .filter((key) => !isSameValue(prev[key], next[key]))
-    .map((key) => withValue(`${prefix}: ${formatKey(key)}`, next[key]));
+    .flatMap((key) => {
+      const name = `${prefix}: ${formatKey(key)}`;
+      const value = next[key];
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        const previous = prev[key];
+        const changes = nestedChanges(
+          name,
+          previous && typeof previous === 'object' && !Array.isArray(previous) ? previous : undefined,
+          value,
+        );
+        return changes.length ? changes : [name];
+      }
+      return [withValue(name, prev[key], value)];
+    });
 };
 
 const maskChanges = (before: MaskContainer[] = [], after: MaskContainer[] = []): string[] => {
@@ -149,9 +170,9 @@ const maskChanges = (before: MaskContainer[] = [], after: MaskContainer[] = []):
 
     changes.push(...nestedChanges(name, prev.adjustments, mask.adjustments));
     if (!isSameValue(prev.subMasks, mask.subMasks)) changes.push(`${name}: Mask Area / Brush`);
-    if (prev.opacity !== mask.opacity) changes.push(`${name}: Opacity ${mask.opacity}`);
-    if (prev.invert !== mask.invert) changes.push(`${name}: Invert ${formatValue(mask.invert)}`);
-    if (prev.visible !== mask.visible) changes.push(`${name}: Visible ${formatValue(mask.visible)}`);
+    if (prev.opacity !== mask.opacity) changes.push(withValue(`${name}: Opacity`, prev.opacity, mask.opacity));
+    if (prev.invert !== mask.invert) changes.push(withValue(`${name}: Invert`, prev.invert, mask.invert));
+    if (prev.visible !== mask.visible) changes.push(withValue(`${name}: Visible`, prev.visible, mask.visible));
     if (prev.name !== mask.name) changes.push(`Renamed Mask: ${name}`);
   });
   return changes;
@@ -208,7 +229,7 @@ export function describeHistoryChange(before: Adjustments, after: Adjustments): 
       case 'colorCalibration':
         return nestedChanges(formatKey(key), before[key], after[key]);
       default:
-        return [withValue(formatKey(key), after[key])];
+        return [withValue(formatKey(key), before[key], after[key])];
     }
   });
 
