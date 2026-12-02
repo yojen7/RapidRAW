@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "Bảng bên đã thu gọn sẽ biến mất thay vì để lại một dải hẹp. Mở lại từ thanh dưới cùng hoặc bằng phím tắt.",
       "nativeTitlebar": "Thanh tiêu đề hệ thống",
       "nativeTitlebarDesc": "Dùng thanh tiêu đề cửa sổ của hệ thống thay cho thanh tiêu đề riêng của RapidRAW.",
-      "neutralGreyCanvas": "Nền xám trung tính",
-      "neutralGreyCanvasDesc": "Hiện ảnh trên nền xám trung tính để đánh giá màu và phơi sáng, dù dùng giao diện nào.",
+      "canvasBackground": "Nền canvas",
+      "canvasBackgroundDesc": "Nền phía sau ảnh trong trình chỉnh sửa. Xám trung tính giúp đánh giá màu và phơi sáng, dù dùng giao diện nào.",
+      "canvasBackgrounds": {
+        "black": "Đen",
+        "dark-grey": "Xám đậm",
+        "mid-grey": "Xám trung bình",
+        "theme": "Giao diện",
+        "white": "Trắng"
+      },
       "poppins": "Poppins",
       "system": "Theo hệ thống",
       "theme": "Giao diện",

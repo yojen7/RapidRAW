@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "Eingeklappte Seitenpanels verschwinden, statt einen schmalen Streifen zu hinterlassen. Öffne sie wieder über die untere Leiste oder mit ihren Tastenkürzeln.",
       "nativeTitlebar": "Native Titelleiste",
       "nativeTitlebarDesc": "Verwendet die Fenstertitelleiste des Systems statt der eigenen von RapidRAW.",
-      "neutralGreyCanvas": "Neutralgraue Arbeitsfläche",
-      "neutralGreyCanvasDesc": "Zeigt Fotos unabhängig vom Design auf neutralem Grau, um Farbe und Belichtung zu beurteilen.",
+      "canvasBackground": "Hintergrund der Arbeitsfläche",
+      "canvasBackgroundDesc": "Der Hintergrund hinter dem Foto im Editor. Neutrales Grau hilft, Farbe und Belichtung unabhängig vom Design zu beurteilen.",
+      "canvasBackgrounds": {
+        "black": "Schwarz",
+        "dark-grey": "Dunkelgrau",
+        "mid-grey": "Mittelgrau",
+        "theme": "Design",
+        "white": "Weiß"
+      },
       "poppins": "Poppins",
       "system": "Systemstandard",
       "theme": "Design",

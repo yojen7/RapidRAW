@@ -39,6 +39,8 @@ import { useUIStore } from '../../store/useUIStore';
 import Button from '../ui/Button';
 import ConfirmModal from '../modals/ConfirmModal';
 import Dropdown, { OptionItem } from '../ui/Dropdown';
+import { CanvasBackground } from '../../types/settings';
+import { getCanvasBackground } from '../../utils/canvasBackground';
 import SegmentedControl from '../ui/SegmentedControl';
 import Switch from '../ui/Switch';
 import Input from '../ui/Input';
@@ -1230,14 +1232,26 @@ export default function SettingsPanel({
                       </SettingItem>
 
                       <SettingItem
-                        inline
-                        label={t('settings.general.neutralGreyCanvas')}
-                        description={t('settings.general.neutralGreyCanvasDesc')}
+                        label={t('settings.general.canvasBackground')}
+                        description={t('settings.general.canvasBackgroundDesc')}
                       >
-                        <Switch
-                          checked={appSettings?.editorNeutralGreyBg ?? false}
-                          id="neutral-grey-bg-toggle"
-                          onChange={(checked) => onSettingsChange({ ...appSettings, editorNeutralGreyBg: checked })}
+                        <Dropdown
+                          onChange={(value: CanvasBackground) =>
+                            onSettingsChange({
+                              ...appSettings,
+                              editorCanvasBackground: value,
+                              editorNeutralGreyBg: value === 'mid-grey',
+                            })
+                          }
+                          options={[
+                            { value: 'theme', label: t('settings.general.canvasBackgrounds.theme') },
+                            { value: 'black', label: t('settings.general.canvasBackgrounds.black') },
+                            { value: 'dark-grey', label: t('settings.general.canvasBackgrounds.dark-grey') },
+                            { value: 'mid-grey', label: t('settings.general.canvasBackgrounds.mid-grey') },
+                            { value: 'white', label: t('settings.general.canvasBackgrounds.white') },
+                          ]}
+                          value={getCanvasBackground(appSettings)}
+                          triggerClassName="bg-bg-primary"
                         />
                       </SettingItem>
 

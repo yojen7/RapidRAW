@@ -2179,8 +2179,15 @@
       "hideCollapsedPanelsDesc": "Los paneles laterales contraídos desaparecen en lugar de dejar una franja estrecha. Vuelve a abrirlos desde la barra inferior o con sus atajos.",
       "nativeTitlebar": "Barra de título nativa",
       "nativeTitlebarDesc": "Usa la barra de título del sistema en lugar de la de RapidRAW.",
-      "neutralGreyCanvas": "Lienzo gris neutro",
-      "neutralGreyCanvasDesc": "Muestra las fotos sobre gris neutro para juzgar el color y la exposición, sea cual sea el tema.",
+      "canvasBackground": "Fondo del lienzo",
+      "canvasBackgroundDesc": "El fondo detrás de la foto en el editor. Un gris neutro ayuda a juzgar el color y la exposición, sea cual sea el tema.",
+      "canvasBackgrounds": {
+        "black": "Negro",
+        "dark-grey": "Gris oscuro",
+        "mid-grey": "Gris medio",
+        "theme": "Tema",
+        "white": "Blanco"
+      },
       "poppins": "Poppins",
       "system": "Predeterminado del sistema",
       "theme": "Tema",

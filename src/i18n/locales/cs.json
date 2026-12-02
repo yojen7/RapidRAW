@@ -2252,8 +2252,15 @@
       "hideCollapsedPanelsDesc": "Sbalené boční panely zmizí, místo aby po nich zůstal úzký pruh. Znovu je otevřete ze spodní lišty nebo jejich zkratkami.",
       "nativeTitlebar": "Nativní záhlaví",
       "nativeTitlebarDesc": "Použije systémové záhlaví okna místo vlastního záhlaví RapidRAW.",
-      "neutralGreyCanvas": "Neutrální šedé plátno",
-      "neutralGreyCanvasDesc": "Zobrazí fotografie na neutrální šedé pro posouzení barev a expozice bez ohledu na motiv.",
+      "canvasBackground": "Pozadí plátna",
+      "canvasBackgroundDesc": "Pozadí za fotografií v editoru. Neutrální šedá pomáhá posoudit barvy a expozici bez ohledu na motiv.",
+      "canvasBackgrounds": {
+        "black": "Černá",
+        "dark-grey": "Tmavě šedá",
+        "mid-grey": "Středně šedá",
+        "theme": "Motiv",
+        "white": "Bílá"
+      },
       "poppins": "Poppins",
       "system": "Výchozí nastavení systému",
       "theme": "Motiv",

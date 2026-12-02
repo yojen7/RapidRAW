@@ -2252,8 +2252,15 @@
       "hideCollapsedPanelsDesc": "Zwinięte panele boczne znikają zamiast zostawiać wąski pasek. Otwórz je ponownie z dolnego paska lub skrótami.",
       "nativeTitlebar": "Natywny pasek tytułu",
       "nativeTitlebarDesc": "Używa systemowego paska tytułu okna zamiast własnego paska RapidRAW.",
-      "neutralGreyCanvas": "Neutralne szare płótno",
-      "neutralGreyCanvasDesc": "Pokazuje zdjęcia na neutralnym szarym tle do oceny koloru i ekspozycji, niezależnie od motywu.",
+      "canvasBackground": "Tło płótna",
+      "canvasBackgroundDesc": "Tło za zdjęciem w edytorze. Neutralna szarość pomaga ocenić kolor i ekspozycję, niezależnie od motywu.",
+      "canvasBackgrounds": {
+        "black": "Czarne",
+        "dark-grey": "Ciemnoszare",
+        "mid-grey": "Średnioszare",
+        "theme": "Motyw",
+        "white": "Białe"
+      },
       "poppins": "Poppins",
       "system": "Domyślna systemowa",
       "theme": "Motyw",

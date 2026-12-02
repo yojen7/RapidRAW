@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "Collapsed side panels disappear instead of leaving a narrow strip. Reopen them from the bottom bar or with their shortcuts.",
       "nativeTitlebar": "Native Titlebar",
       "nativeTitlebarDesc": "Uses the system window titlebar instead of RapidRAW's own.",
-      "neutralGreyCanvas": "Neutral Grey Canvas",
-      "neutralGreyCanvasDesc": "Shows photos on neutral grey for judging color and exposure, whatever the theme.",
+      "canvasBackground": "Canvas Background",
+      "canvasBackgroundDesc": "The background behind the photo in the editor. A neutral grey helps judge color and exposure, whatever the theme.",
+      "canvasBackgrounds": {
+        "black": "Black",
+        "dark-grey": "Dark Grey",
+        "mid-grey": "Mid Grey",
+        "theme": "Theme",
+        "white": "White"
+      },
       "poppins": "Poppins",
       "system": "System Default",
       "theme": "Theme",

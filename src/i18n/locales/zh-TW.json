@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "收合的側邊面板會消失，而不是留下一道窄條。可透過底部列或其快速鍵重新開啟。",
       "nativeTitlebar": "原生標題欄",
       "nativeTitlebarDesc": "使用系統視窗標題列，而非 RapidRAW 自己的標題列。",
-      "neutralGreyCanvas": "中性灰畫布",
-      "neutralGreyCanvasDesc": "無論使用哪種主題，都在中性灰背景上顯示照片，方便判斷色彩與曝光。",
+      "canvasBackground": "畫布背景",
+      "canvasBackgroundDesc": "編輯器中相片後方的背景。無論使用哪種主題，中性灰都方便判斷色彩與曝光。",
+      "canvasBackgrounds": {
+        "black": "黑色",
+        "dark-grey": "深灰",
+        "mid-grey": "中灰",
+        "theme": "主題",
+        "white": "白色"
+      },
       "poppins": "Poppins",
       "system": "系統預設",
       "theme": "主題",

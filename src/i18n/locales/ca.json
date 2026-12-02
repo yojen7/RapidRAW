@@ -2179,8 +2179,15 @@
       "hideCollapsedPanelsDesc": "Els taulers laterals plegats desapareixen en lloc de deixar una franja estreta. Torna'ls a obrir des de la barra inferior o amb les seves dreceres.",
       "nativeTitlebar": "Barra de títol nativa",
       "nativeTitlebarDesc": "Utilitza la barra de títol del sistema en lloc de la de RapidRAW.",
-      "neutralGreyCanvas": "Llenç gris neutre",
-      "neutralGreyCanvasDesc": "Mostra les fotos sobre gris neutre per valorar el color i l'exposició, sigui quin sigui el tema.",
+      "canvasBackground": "Fons del llenç",
+      "canvasBackgroundDesc": "El fons darrere la foto a l'editor. Un gris neutre ajuda a valorar el color i l'exposició, sigui quin sigui el tema.",
+      "canvasBackgrounds": {
+        "black": "Negre",
+        "dark-grey": "Gris fosc",
+        "mid-grey": "Gris mitjà",
+        "theme": "Tema",
+        "white": "Blanc"
+      },
       "poppins": "Poppins",
       "system": "Predeterminat del sistema",
       "theme": "Tema",

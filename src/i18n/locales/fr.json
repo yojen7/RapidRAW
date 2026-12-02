@@ -2179,8 +2179,15 @@
       "hideCollapsedPanelsDesc": "Les panneaux latéraux réduits disparaissent au lieu de laisser une bande étroite. Rouvrez-les depuis la barre inférieure ou avec leurs raccourcis.",
       "nativeTitlebar": "Barre de titre native",
       "nativeTitlebarDesc": "Utilise la barre de titre du système au lieu de celle de RapidRAW.",
-      "neutralGreyCanvas": "Toile gris neutre",
-      "neutralGreyCanvasDesc": "Affiche les photos sur un gris neutre pour juger les couleurs et l'exposition, quel que soit le thème.",
+      "canvasBackground": "Fond de la toile",
+      "canvasBackgroundDesc": "Le fond derrière la photo dans l'éditeur. Un gris neutre aide à juger les couleurs et l'exposition, quel que soit le thème.",
+      "canvasBackgrounds": {
+        "black": "Noir",
+        "dark-grey": "Gris foncé",
+        "mid-grey": "Gris moyen",
+        "theme": "Thème",
+        "white": "Blanc"
+      },
       "poppins": "Poppins",
       "system": "Défaut du système",
       "theme": "Thème",

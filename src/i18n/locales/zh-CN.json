@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "折叠的侧边面板会消失，而不是留下一道窄条。可通过底部栏或其快捷键重新打开。",
       "nativeTitlebar": "原生标题栏",
       "nativeTitlebarDesc": "使用系统窗口标题栏，而非 RapidRAW 自带的标题栏。",
-      "neutralGreyCanvas": "中性灰画布",
-      "neutralGreyCanvasDesc": "无论使用何种主题，都在中性灰背景上显示照片，便于判断色彩和曝光。",
+      "canvasBackground": "画布背景",
+      "canvasBackgroundDesc": "编辑器中照片后面的背景。无论使用何种主题，中性灰都便于判断色彩和曝光。",
+      "canvasBackgrounds": {
+        "black": "黑色",
+        "dark-grey": "深灰",
+        "mid-grey": "中灰",
+        "theme": "主题",
+        "white": "白色"
+      },
       "poppins": "Poppins",
       "system": "系统默认",
       "theme": "主题",

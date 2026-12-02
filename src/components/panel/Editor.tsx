@@ -66,6 +66,7 @@ import { useEditorActions, withRotation } from '../../hooks/useEditorActions';
 import { clickZoomTarget, interpretWheel, movedBeyondClick } from '../../utils/canvasControls';
 import { getVisibleImageRegion } from '../../utils/previewResolution';
 import { getDevicePixelRatio } from '../../utils/displayScale';
+import { canvasBackgroundClass, canvasBackgroundRgb, getCanvasBackground } from '../../utils/canvasBackground';
 
 const parseRgb = (rgbStr: string): [number, number, number, number] => {
   const match = rgbStr.match(/[\d.]+/g);
@@ -74,8 +75,6 @@ const parseRgb = (rgbStr: string): [number, number, number, number] => {
   }
   return [0, 0, 0, 1.0];
 };
-
-const NEUTRAL_GREY_RGB: [number, number, number, number] = [128 / 255, 128 / 255, 128 / 255, 1.0];
 
 const NO_SPLIT = { splitOrigin: [0, 0], splitNormal: [0, 0], splitOffset: [0, 0] };
 
@@ -1753,12 +1752,12 @@ export default function Editor({
     checker: cutoutView,
   });
   const syncWgpuRef = useRef<() => void>(() => {});
+  const canvasBackground = getCanvasBackground(appSettings);
 
   useEffect(() => {
     const rootStyle = getComputedStyle(document.documentElement);
     const bgPrimaryStr = rootStyle.getPropertyValue('--app-bg-primary') || 'rgb(24, 24, 24)';
     const bgSecondaryStr = rootStyle.getPropertyValue('--app-bg-secondary') || 'rgb(35, 35, 35)';
-    const isNeutralGrey = appSettings?.editorNeutralGreyBg ?? false;
 
     wgpuStateRef.current = {
       useWgpuRenderer: appSettings?.useWgpuRenderer,
@@ -1771,12 +1770,12 @@ export default function Editor({
       compareView: activeCompareView,
       splitPosition,
       bgPrimary: parseRgb(bgPrimaryStr),
-      bgSecondary: isNeutralGrey ? NEUTRAL_GREY_RGB : parseRgb(bgSecondaryStr),
+      bgSecondary: canvasBackgroundRgb(canvasBackground, parseRgb(bgSecondaryStr)),
       checker: cutoutView,
     };
   }, [
     appSettings?.useWgpuRenderer,
-    appSettings?.editorNeutralGreyBg,
+    canvasBackground,
     contentPath,
     selectedImage?.isReady,
     wgpuPhase,
@@ -1794,7 +1793,7 @@ export default function Editor({
     syncWgpuRef.current();
   }, [
     appSettings?.useWgpuRenderer,
-    appSettings?.editorNeutralGreyBg,
+    canvasBackground,
     contentPath,
     selectedImage?.isReady,
     wgpuPhase,
@@ -2797,7 +2796,7 @@ export default function Editor({
           'flex-1 flex relative overflow-hidden isolate',
           isFullScreen ? 'rounded-none' : 'rounded-lg',
           appSettings?.useWgpuRenderer !== false && !isFullScreen && 'ring-[9999px] ring-bg-secondary',
-          !isWgpuActive && (appSettings?.editorNeutralGreyBg ? 'bg-[#808080]' : 'bg-bg-secondary'),
+          !isWgpuActive && canvasBackgroundClass(canvasBackground),
         )}
       >
         {isSideBySide && (

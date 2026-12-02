@@ -2179,8 +2179,15 @@
       "hideCollapsedPanelsDesc": "Painéis laterais recolhidos somem em vez de deixar uma faixa estreita. Reabra-os pela barra inferior ou com seus atalhos.",
       "nativeTitlebar": "Barra de Título Nativa",
       "nativeTitlebarDesc": "Usa a barra de título do sistema em vez da barra própria do RapidRAW.",
-      "neutralGreyCanvas": "Tela cinza neutro",
-      "neutralGreyCanvasDesc": "Mostra as fotos em cinza neutro para avaliar cor e exposição, com qualquer tema.",
+      "canvasBackground": "Fundo da tela",
+      "canvasBackgroundDesc": "O fundo atrás da foto no editor. Um cinza neutro ajuda a avaliar cor e exposição, com qualquer tema.",
+      "canvasBackgrounds": {
+        "black": "Preto",
+        "dark-grey": "Cinza-escuro",
+        "mid-grey": "Cinza médio",
+        "theme": "Tema",
+        "white": "Branco"
+      },
       "poppins": "Poppins",
       "system": "Padrão do Sistema",
       "theme": "Tema",

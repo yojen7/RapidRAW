@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "접힌 사이드 패널을 좁은 띠로 남기지 않고 숨깁니다. 하단 바 또는 단축키로 다시 열 수 있습니다.",
       "nativeTitlebar": "네이티브 제목 표시줄",
       "nativeTitlebarDesc": "RapidRAW 자체 제목 표시줄 대신 시스템 창 제목 표시줄을 사용합니다.",
-      "neutralGreyCanvas": "뉴트럴 그레이 캔버스",
-      "neutralGreyCanvasDesc": "테마와 관계없이 색상과 노출을 판단할 수 있도록 뉴트럴 그레이 위에 사진을 표시합니다.",
+      "canvasBackground": "캔버스 배경",
+      "canvasBackgroundDesc": "편집기에서 사진 뒤에 표시되는 배경입니다. 뉴트럴 그레이는 테마와 관계없이 색상과 노출을 판단하는 데 도움이 됩니다.",
+      "canvasBackgrounds": {
+        "black": "검정",
+        "dark-grey": "진한 회색",
+        "mid-grey": "중간 회색",
+        "theme": "테마",
+        "white": "흰색"
+      },
       "poppins": "Poppins",
       "system": "시스템 기본값",
       "theme": "테마",

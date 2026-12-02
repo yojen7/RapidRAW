@@ -78,6 +78,8 @@ export type CompareMode = 'toggle' | Exclude<CompareView, 'off'>;
 
 export type SliderResetTarget = 'neutral' | 'defaults';
 
+export type CanvasBackground = 'theme' | 'black' | 'dark-grey' | 'mid-grey' | 'white';
+
 export interface Camera {
   make: string;
   model: string;
@@ -150,6 +152,7 @@ export interface AppSettings {
   activeWaveformChannel?: string;
   useWgpuRenderer?: boolean;
   editorNeutralGreyBg?: boolean;
+  editorCanvasBackground?: CanvasBackground;
   canvasInputMode?: 'mouse' | 'trackpad';
   compareMode?: CompareMode;
   whiteBalanceMode?: WhiteBalanceMode;

@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "Hopfällda sidopaneler försvinner i stället för att lämna en smal remsa. Öppna dem igen från det nedre fältet eller med deras kortkommandon.",
       "nativeTitlebar": "Systemets namnlist",
       "nativeTitlebarDesc": "Använder systemets namnlist för fönster i stället för RapidRAW:s egen.",
-      "neutralGreyCanvas": "Neutralgrå bildyta",
-      "neutralGreyCanvasDesc": "Visar foton på neutralgrått för bedömning av färg och exponering, oavsett tema.",
+      "canvasBackground": "Bildytans bakgrund",
+      "canvasBackgroundDesc": "Bakgrunden bakom fotot i redigeraren. Neutralgrått hjälper dig att bedöma färg och exponering, oavsett tema.",
+      "canvasBackgrounds": {
+        "black": "Svart",
+        "dark-grey": "Mörkgrå",
+        "mid-grey": "Mellangrå",
+        "theme": "Tema",
+        "white": "Vit"
+      },
       "poppins": "Poppins",
       "system": "Systemets standard",
       "theme": "Tema",

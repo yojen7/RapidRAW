@@ -2106,8 +2106,15 @@
       "hideCollapsedPanelsDesc": "Ingeklapte zijpanelen verdwijnen in plaats van een smalle strook achter te laten. Open ze opnieuw via de onderste balk of met hun sneltoetsen.",
       "nativeTitlebar": "Systeemeigen titelbalk",
       "nativeTitlebarDesc": "Gebruikt de venstertitelbalk van het systeem in plaats van die van RapidRAW.",
-      "neutralGreyCanvas": "Neutraal grijs canvas",
-      "neutralGreyCanvasDesc": "Toont foto's op neutraal grijs om kleur en belichting te beoordelen, ongeacht het thema.",
+      "canvasBackground": "Canvasachtergrond",
+      "canvasBackgroundDesc": "De achtergrond achter de foto in de editor. Neutraal grijs helpt om kleur en belichting te beoordelen, ongeacht het thema.",
+      "canvasBackgrounds": {
+        "black": "Zwart",
+        "dark-grey": "Donkergrijs",
+        "mid-grey": "Middengrijs",
+        "theme": "Thema",
+        "white": "Wit"
+      },
       "poppins": "Poppins",
       "system": "Systeemstandaard",
       "theme": "Thema",
