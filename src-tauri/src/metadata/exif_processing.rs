@@ -12,7 +12,9 @@ use crate::metadata::sidecar::{
 use chrono::{DateTime, Local, LocalResult, NaiveDateTime, TimeZone, Utc};
 use exif::{Exif, In, Value};
 use rawler::decoders::RawMetadata;
+use rawler::formats::tiff::{IFD, Value as TiffValue};
 use rawler::lens::LensDescription;
+use rawler::tags::ExifTag;
 use std::path::PathBuf;
 
 fn clean_creation_datetime_str(s: &str) -> &str {
@@ -209,6 +211,36 @@ fn insert_missing_lens_fields(map: &mut HashMap<String, String>, lens: &LensDesc
         if !trimmed.is_empty() {
             map.entry(key.to_string())
                 .or_insert_with(|| truncate_large_exif(trimmed));
+        }
+    }
+}
+
+fn insert_sony_lens_corrections(map: &mut HashMap<String, String>, file_bytes: &[u8]) {
+    if !map
+        .get("Make")
+        .is_some_and(|make| make.trim().eq_ignore_ascii_case("sony"))
+    {
+        return;
+    }
+    let Ok(root) = IFD::new_root(&mut Cursor::new(file_bytes), 0) else {
+        return;
+    };
+    for (tag, channels) in [
+        (ExifTag::DistortionCorrParams, 1),
+        (ExifTag::VignettingCorrParams, 1),
+        (ExifTag::ChromaticAberrationCorrParams, 2),
+    ] {
+        let Some(TiffValue::SShort(values)) = root
+            .find_first_ifd_with_tag(tag)
+            .and_then(|ifd| ifd.get_entry(tag))
+            .map(|entry| &entry.value)
+        else {
+            continue;
+        };
+        let knots = values.first().map_or(0, |&n| n as usize / channels);
+        if values.len() == 16 * channels + 1 && (1..=16).contains(&knots) {
+            let table: Vec<String> = values.iter().map(i16::to_string).collect();
+            map.insert(format!("{tag:?}"), table.join(" "));
         }
     }
 }
@@ -481,6 +513,7 @@ pub fn extract_metadata(file_bytes: &[u8]) -> Option<HashMap<String, String>> {
         {
             insert_missing_lens_fields(&mut map, &lens);
         }
+        insert_sony_lens_corrections(&mut map, file_bytes);
         return Some(map);
     }
 
@@ -729,6 +762,8 @@ pub fn extract_metadata(file_bytes: &[u8]) -> Option<HashMap<String, String>> {
     if let Some(lens) = &metadata.lens {
         insert_missing_lens_fields(&mut map, lens);
     }
+
+    insert_sony_lens_corrections(&mut map, file_bytes);
 
     Some(map)
 }
